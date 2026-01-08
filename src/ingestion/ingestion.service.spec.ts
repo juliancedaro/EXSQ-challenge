@@ -1,5 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { HttpService } from '@nestjs/axios';
+import { ConfigService } from '@nestjs/config';
 import { of, throwError } from 'rxjs';
 import { IngestionService } from './ingestion.service';
 import { PrismaService } from '../prisma/prisma.service';
@@ -92,6 +93,15 @@ describe('IngestionService', () => {
       },
     };
 
+    const mockConfigService = {
+      get: jest.fn((key: string, defaultValue?: any) => {
+        if (key === 'NHTSA_API_BASE_URL') {
+          return 'https://vpic.nhtsa.dot.gov/api';
+        }
+        return defaultValue;
+      }),
+    };
+
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         IngestionService,
@@ -102,6 +112,10 @@ describe('IngestionService', () => {
         {
           provide: PrismaService,
           useValue: mockPrismaService,
+        },
+        {
+          provide: ConfigService,
+          useValue: mockConfigService,
         },
       ],
     }).compile();
@@ -142,9 +156,7 @@ describe('IngestionService', () => {
         throwError(() => new Error('Network error')) as any,
       );
 
-      await expect((service as any).fetchAllMakes()).rejects.toThrow(
-        'Failed to fetch all makes',
-      );
+      await expect((service as any).fetchAllMakes()).rejects.toThrow('Network error');
     });
   });
 
@@ -171,7 +183,7 @@ describe('IngestionService', () => {
 
       await expect(
         (service as any).fetchVehicleTypesForMake(440),
-      ).rejects.toThrow('Failed to fetch vehicle types for make 440');
+      ).rejects.toThrow('Network error');
     });
   });
 

@@ -11,7 +11,7 @@ export class IngestionController {
   async startIngestion(): Promise<{ message: string; data: TransformedMake[]}> {
     const data = await this.ingestionService.ingestAllData();
     return {
-      message: "Data ingestion completed successfully",
+      message: 'Data ingestion completed successfully',
       data,
     };
   }

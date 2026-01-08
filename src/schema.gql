@@ -9,13 +9,8 @@ type MakeDto {
 }
 
 type Query {
-  """Retrieve a specific vehicle make by its ID"""
   make(makeId: ID!): MakeDto
-
-  """Retrieve all vehicle makes with their associated vehicle types"""
   makes: [MakeDto!]!
-
-  """Search vehicle makes by name (case-insensitive partial match)"""
   searchMakes(searchTerm: String!): [MakeDto!]!
 }
 

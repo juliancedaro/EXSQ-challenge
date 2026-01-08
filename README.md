@@ -92,14 +92,21 @@ Create a `.env` file in the root directory:
 DATABASE_URL="postgresql://postgres:postgres@localhost:5432/exsq_challenge?schema=public"
 PORT=3000
 NODE_ENV=development
+NHTSA_API_BASE_URL="https://vpic.nhtsa.dot.gov/api"
+LOG_LEVEL=info
 ```
 
-**Adjust credentials according to your setup:**
-- User: `postgres` (or your user)
-- Password: `postgres` (or your password)
-- Host: `localhost`
-- Port: `5432`
-- Database: `exsq_challenge`
+**Environment Variables:**
+
+- **DATABASE_URL** (required): PostgreSQL connection string
+  - Format: `postgresql://user:password@host:port/database?schema=public`
+  - Adjust credentials according to your setup
+- **PORT** (optional, default: 3000): Server port number (1-65535)
+- **NODE_ENV** (optional, default: development): Environment mode
+  - Options: `development`, `production`, `test`
+- **NHTSA_API_BASE_URL** (optional, default: https://vpic.nhtsa.dot.gov/api): Base URL for NHTSA VPIC API
+- **LOG_LEVEL** (optional, default: info): Logging level
+  - Options: `error`, `warn`, `info`, `debug`, `trace`
 
 ### 4. Set Up Prisma (First time or after schema changes)
 
