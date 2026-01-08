@@ -23,12 +23,16 @@
     "prisma:studio": "prisma studio"
   },
   "dependencies": {
+    "@nestjs/apollo": "^12.0.9",
     "@nestjs/axios": "^3.0.1",
     "@nestjs/common": "^10.3.0",
     "@nestjs/core": "^10.3.0",
+    "@nestjs/graphql": "^12.1.0",
     "@nestjs/platform-express": "^10.3.0",
     "@prisma/client": "^5.7.1",
+    "apollo-server-express": "^3.12.1",
     "axios": "^1.6.2",
+    "graphql": "^16.8.1",
     "reflect-metadata": "^0.1.13",
     "rxjs": "^7.8.1",
     "xml2js": "^0.6.2"
